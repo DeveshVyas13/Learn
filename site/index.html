@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CI/CD Demo App</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <p class="eyebrow">GitHub Actions Demo</p>
+        <h1>Simple calculator app deployed from GitHub</h1>
+        <p class="subtitle">
+          This page is deployed automatically by GitHub Actions whenever you push
+          to the <code>main</code> branch.
+        </p>
+      </section>
+
+      <section class="card">
+        <div class="inputs">
+          <label>
+            First number
+            <input id="first-number" type="number" value="10" />
+          </label>
+          <label>
+            Second number
+            <input id="second-number" type="number" value="5" />
+          </label>
+        </div>
+
+        <div class="buttons">
+          <button data-operation="add">Add</button>
+          <button data-operation="subtract">Subtract</button>
+          <button data-operation="multiply">Multiply</button>
+        </div>
+
+        <div class="result-box">
+          <p class="result-label">Result</p>
+          <p id="result" class="result-value">Choose an operation</p>
+        </div>
+      </section>
+
+      <section class="card info">
+        <h2>How this project works</h2>
+        <ul>
+          <li>Push code to GitHub.</li>
+          <li>GitHub Actions runs the CI checks.</li>
+          <li>If the checks pass on <code>main</code>, the website is deployed.</li>
+          <li>You open the live URL in your browser.</li>
+        </ul>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

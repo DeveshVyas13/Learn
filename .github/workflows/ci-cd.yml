@@ -1,10 +1,17 @@
-name: Python CI CD Demo
+name: CI CD Demo
 
 on:
   push:
     branches:
       - main
   pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
 
 jobs:
   test-and-run:
@@ -32,8 +39,42 @@ jobs:
       - name: Run application
         run: python app.py > output.txt
 
+      - name: Verify website files
+        run: |
+          test -f site/index.html
+          test -f site/styles.css
+          test -f site/script.js
+
       - name: Upload application output
         uses: actions/upload-artifact@v4
         with:
           name: app-output
           path: output.txt
+
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: test-and-run
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ./site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
