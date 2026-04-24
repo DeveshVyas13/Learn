@@ -11,7 +11,7 @@ This is a beginner-friendly project for learning CI/CD with GitHub Actions and G
 - `tests/test_app.py` contains automated tests.
 - `.github/workflows/ci-cd.yml` contains the CI/CD pipeline.
 
-## What the workflow does
+## What the workflow does/D
 
 When you push the code to GitHub or open a pull request, GitHub Actions will:
 
